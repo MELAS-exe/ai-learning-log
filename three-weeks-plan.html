@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three Weeks Plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: a personal study planner, energetic but clear
+   IDEA a two-track wall planner: a blue AI track every morning, a coral creation track every afternoon
+   PICTURE 21-day progress board, each day a tile with two bars that fill as tasks get ticked
+   COLOUR white ground, cobalt for AI, coral for creation, near-black ink; night #0f1116
+   TYPE Archivo 800 display + Inter text
+   LAYOUT title + stats across the top, board full width beneath, then the day list in two track columns; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1116);--ink:light-dark(#15161a,#eef0f5);--mute:light-dark(#5b5f6b,#9aa0ad);--line:light-dark(#e3e5ea,#262a33);--panel:light-dark(#f4f6fb,#171a22);--ai:light-dark(#2340f5,#6d84ff);--aiS:light-dark(#e6eaff,#1b2250);--cr:light-dark(#f2532d,#ff7a59);--crS:light-dark(#ffe9e2,#3a1d16)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,5vw,50px);font-weight:800;text-wrap:balance}
+h2{font-size:clamp(24px,3vw,32px);font-weight:800}
+h3{font-size:18px;font-weight:700}
+.top{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px 40px;align-items:end}
+.lede{color:var(--mute);margin:12px 0 0;max-width:60ch}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.stat{border-top:3px solid var(--ink);padding-top:8px}
+.stat b{display:block;font:800 clamp(28px,4vw,40px)/1 Archivo,sans-serif;white-space:nowrap}
+.stat span{font-size:13px;color:var(--mute)}
+.stat.ai{border-color:var(--ai)}.stat.ai b{color:var(--ai)}
+.stat.cr{border-color:var(--cr)}.stat.cr b{color:var(--cr)}
+.board{margin-top:28px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.wk{grid-column:1/-1;font-size:13px;color:var(--mute);margin-top:6px}
+.tile{all:unset;cursor:pointer;display:grid;grid-template-rows:auto 1fr;gap:6px;background:var(--panel);border-radius:10px;padding:8px;min-height:104px;border:2px solid transparent}
+.tile:hover{border-color:var(--line)}
+.tile:focus-visible{outline:3px solid var(--ai);outline-offset:2px}
+.tile.today{border-color:var(--ink)}
+.tile.rest{background:repeating-linear-gradient(135deg,var(--panel) 0 8px,color-mix(in srgb,var(--panel),var(--ink) 4%) 8px 16px)}
+.tile small{display:flex;justify-content:space-between;font-size:13px;color:var(--mute)}
+.tile small b{color:var(--ink);font-family:Archivo,sans-serif}
+.bars{display:grid;grid-template-columns:1fr 1fr;gap:5px;align-items:end}
+.bar{height:100%;min-height:52px;border-radius:6px;position:relative;overflow:hidden}
+.bar.a{background:var(--aiS)}.bar.c{background:var(--crS)}
+.bar i{position:absolute;left:0;right:0;bottom:0;border-radius:6px;transition:height .35s ease}
+.bar.a i{background:var(--ai)}.bar.c i{background:var(--cr)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:14px;font-size:14px;color:var(--mute);align-items:center}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-left:auto}
+.ctl label{font-size:14px}
+input[type=date]{font:16px Inter,sans-serif;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-height:44px}
+button.btn{font:600 14px Inter,sans-serif;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button.btn:focus-visible{outline:3px solid var(--ai);outline-offset:2px}
+nav.scroll{position:relative;display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px);border-block:1px solid var(--line);background:var(--bg);z-index:5}
+nav.scroll a{flex:none;text-decoration:none;font-weight:600;font-size:14px;padding:8px 12px;border-radius:999px;background:var(--panel)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0}}
+.rhythm{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:18px}
+.rh{background:var(--panel);border-radius:10px;padding:14px}
+.rh b{display:block;font:700 15px Archivo,sans-serif;white-space:nowrap}
+.rh p{margin:4px 0 0;font-size:14px;color:var(--mute)}
+.rh.ai{box-shadow:inset 4px 0 0 var(--ai)}.rh.cr{box-shadow:inset 4px 0 0 var(--cr)}
+.week{border-top:1px solid var(--line)}
+.week>p{color:var(--mute);margin:8px 0 18px;max-width:70ch}
+.day{display:grid;grid-template-columns:110px minmax(0,1fr) minmax(0,1fr);gap:8px 24px;padding:18px 0;border-top:1px solid var(--line)}
+.day.today{background:linear-gradient(90deg,var(--panel),transparent 70%);border-radius:10px}
+.when b{display:block;font:800 30px/1 Archivo,sans-serif}
+.when span{font-size:14px;color:var(--mute);white-space:nowrap}
+.when em{display:inline-block;margin-top:6px;font-style:normal;font-size:13px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--ink);color:var(--bg)}
+.trk h3{font-size:15px;margin-bottom:6px}
+.trk.a h3{color:var(--ai)}.trk.c h3{color:var(--cr)}
+.task{display:flex;gap:10px;align-items:flex-start;padding:6px 0;cursor:pointer}
+.task input{appearance:none;flex:none;width:22px;height:22px;margin:1px 0 0;border:2px solid var(--line);border-radius:6px;cursor:pointer;display:grid;place-content:center;background:var(--bg)}
+.trk.a .task input:checked{background:var(--ai);border-color:var(--ai)}
+.trk.c .task input:checked{background:var(--cr);border-color:var(--cr)}
+.task input:checked::after{content:"";width:10px;height:6px;border:solid #fff;border-width:0 0 2.5px 2.5px;transform:translateY(-1px) rotate(-45deg)}
+.task input:focus-visible{outline:3px solid var(--ai);outline-offset:2px}
+.task input:checked+span{color:var(--mute);text-decoration:line-through}
+.task span small{display:block;color:var(--mute);font-size:13px}
+.res{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.res ul{margin:8px 0 0;padding:0;list-style:none}
+.res li{padding:10px 0;border-top:1px solid var(--line)}
+.res li a{font-weight:600}
+.res li span{display:block;font-size:14px;color:var(--mute)}
+.ideas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.idea{background:var(--panel);border-radius:10px;padding:14px}
+.idea p{margin:6px 0 0;font-size:14px;color:var(--mute)}
+.note{font-size:13px;color:var(--mute)}
+.dlg{display:none;gap:8px;align-items:center;font-size:14px}
+.dlg.on{display:flex}
+@media(max-width:860px){.top{grid-template-columns:1fr}.rhythm{grid-template-columns:repeat(2,minmax(0,1fr))}.ideas{grid-template-columns:1fr}.day{grid-template-columns:90px minmax(0,1fr)}.day .trk.c{grid-column:2}}
+@media(max-width:600px){.board{gap:5px}.tile{padding:5px;min-height:78px}.bar{min-height:38px}.tile small span{display:none}.day{grid-template-columns:1fr}.day .trk.c{grid-column:auto}.when{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}.res{grid-template-columns:1fr}.rhythm{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <div class="top">
+    <div>
+      <h1>Three weeks: AI in the mornings, creation in the afternoons</h1>
+      <p class="lede">21 days with two tracks a day. By the end you have one AI project online and one character you designed and animated, posted as the first piece on your channel.</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><b id="sAll">0%</b><span>overall</span></div>
+      <div class="stat ai"><b id="sAi">0/0</b><span>AI tasks</span></div>
+      <div class="stat cr"><b id="sCr">0/0</b><span>creation tasks</span></div>
+    </div>
+  </div>
+  <div class="board" id="board" aria-label="Progress by day"></div>
+  <div class="legend">
+    <span style="--c:var(--ai)">AI track</span>
+    <span style="--c:var(--cr)">Creation track</span>
+    <span style="--c:var(--ink)">Today has a dark outline</span>
+    <div class="ctl">
+      <label for="start">Day 1 is</label>
+      <input type="date" id="start">
+      <button class="btn" id="reset" type="button">Clear ticks</button>
+      <span class="dlg" id="dlg">Clear all ticks? <button class="btn" id="yes" type="button">Clear</button><button class="btn" id="no" type="button">Keep</button></span>
+    </div>
+  </div>
+  <p class="note">Ticks and the start date are saved in this browser only.</p>
+</div></header>
+
+<nav class="scroll" aria-label="Sections">
+  <a href="#rhythm">Daily rhythm</a><a href="#week-1">Week 1: Foundations</a><a href="#week-2">Week 2: Build your own</a><a href="#week-3">Week 3: Ship it</a><a href="#resources">Resources</a>
+</nav>
+
+<section class="band" id="rhythm"><div class="wrap">
+  <h2>A normal day</h2>
+  <div class="rhythm">
+    <div class="rh ai"><b>09:00–12:00</b><p>AI track. Code along with every video. Don't just watch.</p></div>
+    <div class="rh"><b>12:00–14:00</b><p>Lunch, a walk, time away from screens.</p></div>
+    <div class="rh cr"><b>14:00–17:00</b><p>Creation track. Make something every day, even if it's ugly.</p></div>
+    <div class="rh"><b>20 min, evening</b><p>Write 3 lines in your learning log: what you did, what clicked, what's blocking you.</p></div>
+  </div>
+  <p class="note">Sundays are lighter: a review, planning and rest. Running behind is fine. Move unfinished tasks to Sunday instead of skipping the next day.</p>
+</div></section>
+
+<main id="weeks"></main>
+
+<section class="band week" id="resources"><div class="wrap">
+  <h2>Resources used in this plan</h2>
+  <div class="res">
+    <div>
+      <h3 style="color:var(--ai)">AI</h3>
+      <ul>
+        <li><a href="https://www.coursera.org/specializations/machine-learning-introduction">Machine Learning Specialization</a><span>Andrew Ng, DeepLearning.AI and Stanford, on Coursera. You can audit for free; the certificate needs the paid plan or financial aid.</span></li>
+        <li><a href="https://karpathy.ai/zero-to-hero.html">Neural Networks: Zero to Hero</a><span>Andrej Karpathy. Free. You build micrograd, makemore and a small GPT from scratch.</span></li>
+        <li><a href="https://course.fast.ai">fast.ai, Practical Deep Learning</a><span>Free and top-down. Use it if you'd rather start from projects.</span></li>
+        <li><a href="https://huggingface.co/learn">Hugging Face Learn</a><span>Free LLM and agents courses, for after the 3 weeks.</span></li>
+        <li><a href="https://www.gradio.app">Gradio</a> and <a href="https://huggingface.co/spaces">Hugging Face Spaces</a><span>Turn your project into a demo with a public link.</span></li>
+      </ul>
+    </div>
+    <div>
+      <h3 style="color:var(--cr)">Creation</h3>
+      <ul>
+        <li><a href="https://www.ctrlpaint.com">Ctrl+Paint</a><span>Free short videos on value, composition and color.</span></li>
+        <li><a href="https://drawabox.com">Drawabox</a><span>Free construction drawing basics, if you want to sketch by hand.</span></li>
+        <li><a href="https://color.adobe.com">Adobe Color</a><span>Build and test palettes, and pull palettes from images you like.</span></li>
+        <li><a href="https://rxlaboratory.org/tools/duik-angela/">Duik Angela</a><span>Free character rigging tool for After Effects.</span></li>
+        <li><a href="https://www.schoolofmotion.com/courses/illustration-for-motion">School of Motion, Illustration for Motion</a><span>Paid. The best next course after these 3 weeks.</span></li>
+        <li><a href="https://motiondesign.school">Motion Design School</a><span>Paid courses on character design and character animation.</span></li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<script>
+{
+const W=[
+ {t:"Week 1: Foundations",p:"Learn the core ML ideas and build a neural net engine by hand. On the creation side, train your eye with shape language, composition, value and color by recreating art you love.",d:[
+  {a:["Set up Python: Google Colab, or a local Jupyter install|Create a GitHub repo called learning-log","Enroll in the ML Specialization (audit or apply for financial aid)","Karpathy #1 micrograd: watch the first half and code along"],c:["Watch 2–3 videos on shape language in character design (circle = friendly, square = solid, triangle = dynamic)","Build a moodboard of 20 flat or vector illustrations you love|Pinterest, Dribbble, Behance. Pick one style direction."]},
+  {a:["Finish micrograd and push it to GitHub","ML Course 1, Week 1: linear regression and cost function"],c:["Shape drills: 30 tiny characters built only from circles, squares and triangles|5 minutes each, on paper or in Illustrator. Quantity over quality."]},
+  {a:["ML Course 1, Week 2: multiple regression, gradient descent, feature scaling, plus the labs","Karpathy #2 makemore (bigram): watch"],c:["Study #1: rebuild an illustration from your moodboard in Illustrator, shape by shape|Use Shape Builder and Pathfinder. Write down 3 tricks the artist used."]},
+  {a:["Rewrite the bigram model from memory, without the video","ML Course 1, Week 3: logistic regression, overfitting, regularization"],c:["Composition: focal point, rule of thirds, leading lines, framing|Ctrl+Paint composition videos","Study #2: rebuild a scene, then draw its composition lines on top"]},
+  {a:["Finish Course 1's graded labs and earn the certificate for Course 1","Karpathy #3 makemore (MLP): watch"],c:["Value: turn 3 moodboard pieces to grayscale and note what reads first","Study #3: rebuild one piece in only 4 grays, then color it"]},
+  {a:["Karpathy #3: finish the code-along and push it"],c:["Color: hue, saturation, value; the 60-30-10 rule; warm vs cool","Study #4: recolor Study #3 with 3 different palettes in Adobe Color"]},
+  {rest:1,a:["Weekly review: write half a page on what clicked and what didn't","Catch up on any unfinished tasks"],c:["Write 3 character concepts, each with a name, 3 adjectives and a role|Tip: one could become your channel's mascot.","Optional: post your 4 studies as a 'week 1 of learning' carousel"]}
+ ]},
+ {t:"Week 2: Build your own",p:"Neural networks for real, ending with a GPT you train yourself. On the creation side, you design your own character from silhouette to final, ready to animate.",d:[
+  {a:["ML Course 2, Week 1: neural networks and TensorFlow basics","Karpathy #4 activations and BatchNorm: watch"],c:["Choose your character concept","20 silhouette thumbnails, solid black only|If a silhouette reads clearly as a black shape, the design works. Circle your top 3."]},
+  {a:["ML Course 2, Week 2: training neural nets, activation functions, multiclass","Karpathy #4: code along"],c:["Turn your top 3 silhouettes into rough vector versions in Illustrator, then pick one"]},
+  {a:["ML Course 2, Week 3: bias and variance, evaluation, ML development process|This week matters most for your project.","Karpathy #5 backprop ninja: watch and try exercise 1"],c:["Clean final vector character, using what you learned about shape language","Pick its palette with 60-30-10, then draw 3 facial expressions"]},
+  {a:["ML Course 2, Week 4: decision trees and XGBoost","Finish Course 2 and earn its certificate"],c:["Turnaround: front, 3/4 and side views","2 action poses"]},
+  {a:["Karpathy #7 'Let's build GPT': first half, coded along"],c:["Prepare for animation: split limbs onto their own layers, add round overlapping joints, name every layer","Import into After Effects and test that the parts rotate cleanly"]},
+  {a:["Finish the GPT video","Train your tiny GPT on a text you choose|Song lyrics you wrote, proverbs, a book in the public domain..."],c:["Draw a simple background in the same style, with 3 depth layers (far, middle, near)"]},
+  {rest:1,a:["Weekly review","Write a 1-page project spec: problem, data, model, how you'll measure success|See the project ideas below."],c:["Storyboard your 10–15 s loop in 6 thumbnail frames|Keep it tiny: one action that loops, like a wave, a jump or a coffee sip."]}
+ ]},
+ {t:"Week 3: Ship it",p:"One AI project online, one animation published. Finished beats perfect.",d:[
+  {a:["Project: collect the data and explore it in a notebook"],c:["Rig the character in After Effects: Duik Angela, or parenting plus Puppet pins"]},
+  {a:["Project: build a baseline, the simplest model that works|Logistic regression, a small MLP, or fine-tuning a pretrained model"],c:["Animate the key poses, then fix the easing in the Graph Editor"]},
+  {a:["Project: improve the model, then do error analysis on what it gets wrong"],c:["Secondary motion: overlap, follow-through, background parallax","Make the loop seamless"]},
+  {a:["Project: wrap the model in a Gradio demo"],c:["Polish: add royalty-free sound, color pass","Export at 1080×1080 and 1080×1920"]},
+  {a:["Deploy to Hugging Face Spaces","Write the README: what, why, results, what you'd do next"],c:["Set up the channel: name, profile picture of your character, banner, bio","Prepare 3 posts: the loop, a process breakdown, the studies carousel"]},
+  {a:["Write a short post about what you built, on LinkedIn or a blog, and link the demo"],c:["Publish post #1: the animation loop","Publish the process breakdown"]},
+  {rest:1,a:["Retrospective: write down what you learned","Plan the next 3 months: ML Course 3, Hugging Face LLM course, pick a cloud certification and set a date"],c:["Plan your channel rhythm: 1 post a week","Decide your next course: Illustration for Motion is the strongest next step"]}
+ ]}
+];
+const ideas=[
+ ["Art style classifier","Fine-tune a small image model to tell apart illustration styles (flat, line art, 3D, pixel). Links both of your worlds."],
+ ["Text to palette","Describe a mood and get a 5-color palette. Use an LLM API or train a small model on palette datasets. You'd use this tool yourself."],
+ ["Doodle recognizer","Train a CNN on Google's Quick, Draw! dataset and make a canvas demo where people draw and the model guesses."]
+];
+const K="tw-plan-v1";
+let st={start:"2026-12-07",done:{}};
+try{const s=JSON.parse(localStorage.getItem(K)||"null");if(s&&s.done)st=s}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const parse=s=>{const[y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
+const dayDate=n=>{const d=parse(st.start);d.setDate(d.getDate()+n);return d};
+const same=(a,b)=>a.getFullYear()==b.getFullYear()&&a.getMonth()==b.getMonth()&&a.getDate()==b.getDate();
+const fmtW=d=>d.toLocaleDateString("en-GB",{weekday:"short"});
+const fmtD=d=>d.toLocaleDateString("en-GB",{day:"numeric",month:"short"});
+const task=(id,txt)=>{const[a,b]=txt.split("|");return `<label class="task"><input type="checkbox" id="${id}" ${st.done[id]?"checked":""}><span>${esc(a)}${b?`<small>${esc(b)}</small>`:""}</span></label>`};
+const days=[];W.forEach((w,wi)=>w.d.forEach((d,di)=>days.push({...d,n:wi*7+di,w:wi})));
+function render(){
+ const now=new Date();
+ document.getElementById("weeks").innerHTML=W.map((w,wi)=>`<section class="band week" id="week-${wi+1}"><div class="wrap"><h2>${esc(w.t)}</h2><p>${esc(w.p)}</p>${
+  days.filter(d=>d.w==wi).map(d=>{const dt=dayDate(d.n),t=same(dt,now);return `<article class="day${t?" today":""}" id="day-${d.n+1}">
+   <div class="when"><b>Day ${d.n+1}</b><span>${fmtW(dt)} ${fmtD(dt)}</span>${t?"<em>Today</em>":d.rest?"<em style='background:var(--panel);color:var(--ink)'>Lighter day</em>":""}</div>
+   <div class="trk a"><h3>Morning: AI</h3>${d.a.map((x,i)=>task(`d${d.n+1}-a${i}`,x)).join("")}</div>
+   <div class="trk c"><h3>Afternoon: Creation</h3>${d.c.map((x,i)=>task(`d${d.n+1}-c${i}`,x)).join("")}</div></article>`}).join("")
+ }${wi==1?`<h3 style="margin-top:28px">Project ideas for week 3</h3><div class="ideas">${ideas.map(i=>`<div class="idea"><b>${esc(i[0])}</b><p>${esc(i[1])}</p></div>`).join("")}</div>`:""}</div></section>`).join("");
+ board();
+}
+function board(){
+ const now=new Date();let ta=0,da=0,tc=0,dc=0,h="";
+ days.forEach(d=>{
+  if(d.n%7==0)h+=`<div class="wk">${esc(W[d.w].t)}</div>`;
+  const a=d.a.filter((_,i)=>st.done[`d${d.n+1}-a${i}`]).length,c=d.c.filter((_,i)=>st.done[`d${d.n+1}-c${i}`]).length;
+  ta+=d.a.length;da+=a;tc+=d.c.length;dc+=c;
+  const dt=dayDate(d.n);
+  h+=`<button class="tile${same(dt,now)?" today":""}${d.rest?" rest":""}" data-n="${d.n+1}" aria-label="Day ${d.n+1}: ${a} of ${d.a.length} AI, ${c} of ${d.c.length} creation tasks done"><small><b>${d.n+1}</b><span>${fmtW(dt)}</span></small><div class="bars"><div class="bar a"><i style="height:${a/d.a.length*100}%"></i></div><div class="bar c"><i style="height:${c/d.c.length*100}%"></i></div></div></button>`;
+ });
+ document.getElementById("board").innerHTML=h;
+ document.getElementById("sAll").textContent=Math.round((da+dc)/(ta+tc)*100)+"%";
+ document.getElementById("sAi").textContent=da+"/"+ta;
+ document.getElementById("sCr").textContent=dc+"/"+tc;
+}
+const si=document.getElementById("start");si.value=st.start;
+si.addEventListener("change",()=>{if(si.value){st.start=si.value;save();render()}});
+document.getElementById("weeks").addEventListener("change",e=>{const t=e.target;if(t.type=="checkbox"){if(t.checked)st.done[t.id]=1;else delete st.done[t.id];save();board()}});
+document.getElementById("board").addEventListener("click",e=>{const b=e.target.closest(".tile");if(b)document.getElementById("day-"+b.dataset.n).scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})});
+const dlg=document.getElementById("dlg"),rb=document.getElementById("reset");
+rb.addEventListener("click",()=>{dlg.classList.add("on");rb.hidden=true});
+document.getElementById("no").addEventListener("click",()=>{dlg.classList.remove("on");rb.hidden=false});
+document.getElementById("yes").addEventListener("click",()=>{st.done={};save();render();dlg.classList.remove("on");rb.hidden=false});
+render();
+}
+</script>
+</body>
+</html>
