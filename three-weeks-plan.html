@@ -47,6 +47,7 @@ h3{font-size:18px;font-weight:700}
 .bar{height:100%;min-height:52px;border-radius:6px;position:relative;overflow:hidden}
 .bar.a{background:var(--aiS)}.bar.c{background:var(--crS)}
 .bar i{position:absolute;left:0;right:0;bottom:0;border-radius:6px;transition:height .35s ease}
+.bar.off{opacity:.35}
 .bar.a i{background:var(--ai)}.bar.c i{background:var(--cr)}
 .legend{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:14px;font-size:14px;color:var(--mute);align-items:center}
 .legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
@@ -101,7 +102,7 @@ nav.scroll a{flex:none;text-decoration:none;font-weight:600;font-size:14px;paddi
   <div class="top">
     <div>
       <h1>Three weeks: AI in the mornings, creation in the afternoons</h1>
-      <p class="lede">21 days with two tracks a day. By the end you have one AI project online and one character you designed and animated, posted as the first piece on your channel.</p>
+      <p class="lede">21 days of AI in the mornings. The creation track started on Day 5 and runs to Day 25. By the end you have a Kaggle competition entered and written up, and one character you designed and animated, posted as the first piece on your channel.</p>
     </div>
     <div class="stats">
       <div class="stat"><b id="sAll">0%</b><span>overall</span></div>
@@ -125,7 +126,7 @@ nav.scroll a{flex:none;text-decoration:none;font-weight:600;font-size:14px;paddi
 </div></header>
 
 <nav class="scroll" aria-label="Sections">
-  <a href="#rhythm">Daily rhythm</a><a href="#week-1">Week 1: Foundations</a><a href="#week-2">Week 2: Build your own</a><a href="#week-3">Week 3: Ship it</a><a href="#resources">Resources</a>
+  <a href="#rhythm">Daily rhythm</a><a href="#week-1">Week 1: Foundations</a><a href="#week-2">Week 2: Build your own</a><a href="#week-3">Week 3: Ship it</a><a href="#week-4">Days 22–25</a><a href="#resources">Resources</a>
 </nav>
 
 <section class="band" id="rhythm"><div class="wrap">
@@ -136,7 +137,7 @@ nav.scroll a{flex:none;text-decoration:none;font-weight:600;font-size:14px;paddi
     <div class="rh cr"><b>14:00–17:00</b><p>Creation track. Make something every day, even if it's ugly.</p></div>
     <div class="rh"><b>20 min, evening</b><p>Write 3 lines in your learning log: what you did, what clicked, what's blocking you.</p></div>
   </div>
-  <p class="note">Sundays are lighter: a review, planning and rest. Running behind is fine. Move unfinished tasks to Sunday instead of skipping the next day.</p>
+  <p class="note">Every 7th day is lighter: a review, planning and rest. Running behind is fine. Move unfinished tasks to the lighter day instead of skipping the next one.</p>
 </div></section>
 
 <main id="weeks"></main>
@@ -151,7 +152,8 @@ nav.scroll a{flex:none;text-decoration:none;font-weight:600;font-size:14px;paddi
         <li><a href="https://karpathy.ai/zero-to-hero.html">Neural Networks: Zero to Hero</a><span>Andrej Karpathy. Free. You build micrograd, makemore and a small GPT from scratch.</span></li>
         <li><a href="https://course.fast.ai">fast.ai, Practical Deep Learning</a><span>Free and top-down. Use it if you'd rather start from projects.</span></li>
         <li><a href="https://huggingface.co/learn">Hugging Face Learn</a><span>Free LLM and agents courses, for after the 3 weeks.</span></li>
-        <li><a href="https://www.gradio.app">Gradio</a> and <a href="https://huggingface.co/spaces">Hugging Face Spaces</a><span>Turn your project into a demo with a public link.</span></li>
+        <li><a href="https://www.kaggle.com/competitions/titanic">Kaggle Titanic</a> and <a href="https://www.kaggle.com/competitions/playground-series-s6e12">Playground S6E12</a><span>Your first submission (Day 6) and your Week 3 project (closes Dec 31).</span></li>
+        <li><a href="https://www.kaggle.com/learn">Kaggle Learn</a><span>Free short courses on pandas and intermediate ML. Handy alongside Titanic.</span></li>
       </ul>
     </div>
     <div>
@@ -171,42 +173,42 @@ nav.scroll a{flex:none;text-decoration:none;font-weight:600;font-size:14px;paddi
 <script>
 {
 const W=[
- {t:"Week 1: Foundations",p:"Learn the core ML ideas and build a neural net engine by hand. On the creation side, train your eye with shape language, composition, value and color by recreating art you love.",d:[
-  {a:["Set up Python: Google Colab, or a local Jupyter install|Create a GitHub repo called learning-log","Enroll in the ML Specialization (audit or apply for financial aid)","Karpathy #1 micrograd: watch the first half and code along"],c:["Watch 2–3 videos on shape language in character design (circle = friendly, square = solid, triangle = dynamic)","Build a moodboard of 20 flat or vector illustrations you love|Pinterest, Dribbble, Behance. Pick one style direction."]},
-  {a:["Finish micrograd and push it to GitHub","ML Course 1, Week 1: linear regression and cost function"],c:["Shape drills: 30 tiny characters built only from circles, squares and triangles|5 minutes each, on paper or in Illustrator. Quantity over quality."]},
-  {a:["ML Course 1, Week 2: multiple regression, gradient descent, feature scaling, plus the labs","Karpathy #2 makemore (bigram): watch"],c:["Study #1: rebuild an illustration from your moodboard in Illustrator, shape by shape|Use Shape Builder and Pathfinder. Write down 3 tricks the artist used."]},
-  {a:["Rewrite the bigram model from memory, without the video","ML Course 1, Week 3: logistic regression, overfitting, regularization"],c:["Composition: focal point, rule of thirds, leading lines, framing|Ctrl+Paint composition videos","Study #2: rebuild a scene, then draw its composition lines on top"]},
-  {a:["Finish Course 1's graded labs and earn the certificate for Course 1","Karpathy #3 makemore (MLP): watch"],c:["Value: turn 3 moodboard pieces to grayscale and note what reads first","Study #3: rebuild one piece in only 4 grays, then color it"]},
-  {a:["Karpathy #3: finish the code-along and push it"],c:["Color: hue, saturation, value; the 60-30-10 rule; warm vs cool","Study #4: recolor Study #3 with 3 different palettes in Adobe Color"]},
-  {rest:1,a:["Weekly review: write half a page on what clicked and what didn't","Catch up on any unfinished tasks"],c:["Write 3 character concepts, each with a name, 3 adjectives and a role|Tip: one could become your channel's mascot.","Optional: post your 4 studies as a 'week 1 of learning' carousel"]}
+ {t:"Week 1: Foundations",p:"Build a neural net engine by hand, then learn the core ML ideas and the scikit-learn basics you need for Kaggle. On the creation side, train your eye with shape language, composition, value and color by recreating art you love.",d:[
+  {a:["Set up Python: Google Colab, or a local Jupyter install|Create a GitHub repo called ai-learning-log","Enroll in the ML Specialization (audit or apply for financial aid)","Karpathy #1 micrograd: watch the whole video, code along and push it"],c:["Watch 2–3 videos on shape language in character design (circle = friendly, square = solid, triangle = dynamic)","Build a moodboard of 20 flat or vector illustrations you love|Pinterest, Dribbble, Behance. Pick one style direction."]},
+  {a:["Karpathy #2 makemore (bigram): watch and code along","Practice: train your micrograd MLP on sklearn's make_moons and plot the decision boundary|Try it yourself first, then compare with the demo in Karpathy's micrograd repo."],c:["Shape drills: 30 tiny characters built only from circles, squares and triangles|5 minutes each, on paper or in Illustrator. Quantity over quality."]},
+  {a:["ML Course 1, Week 1: linear regression and cost function","Rewrite the bigram model from memory, without the video"],c:["Study #1: rebuild an illustration from your moodboard in Illustrator, shape by shape|Use Shape Builder and Pathfinder. Write down 3 tricks the artist used."]},
+  {a:["ML Course 1, Week 2: multiple regression, gradient descent, feature scaling, plus the labs"],c:["Composition: focal point, rule of thirds, leading lines, framing|Ctrl+Paint composition videos","Study #2: rebuild a scene, then draw its composition lines on top"]},
+  {a:["ML Course 1, Week 3: logistic regression, overfitting, regularization","Finish Course 1's graded labs and earn the certificate for Course 1"],c:["Value: turn 3 moodboard pieces to grayscale and note what reads first","Study #3: rebuild one piece in only 4 grays, then color it"]},
+  {a:["Kaggle Titanic: your first submission|Load with pandas, clean the missing values, train a scikit-learn logistic regression, submit. Goal: do the whole loop once, not a high score.","Push the notebook to day-06-titanic in your repo"],c:["Color: hue, saturation, value; the 60-30-10 rule; warm vs cool","Study #4: recolor Study #3 with 3 different palettes in Adobe Color"]},
+  {rest:1,a:["Weekly review: write half a page on what clicked and what didn't","Karpathy #3 makemore (MLP): watch"],c:["Write 3 character concepts, each with a name, 3 adjectives and a role|Tip: one could become your channel's mascot.","Optional: post your 4 studies as a 'week 1 of learning' carousel"]}
  ]},
  {t:"Week 2: Build your own",p:"Neural networks for real, ending with a GPT you train yourself. On the creation side, you design your own character from silhouette to final, ready to animate.",d:[
-  {a:["ML Course 2, Week 1: neural networks and TensorFlow basics","Karpathy #4 activations and BatchNorm: watch"],c:["Choose your character concept","20 silhouette thumbnails, solid black only|If a silhouette reads clearly as a black shape, the design works. Circle your top 3."]},
-  {a:["ML Course 2, Week 2: training neural nets, activation functions, multiclass","Karpathy #4: code along"],c:["Turn your top 3 silhouettes into rough vector versions in Illustrator, then pick one"]},
-  {a:["ML Course 2, Week 3: bias and variance, evaluation, ML development process|This week matters most for your project.","Karpathy #5 backprop ninja: watch and try exercise 1"],c:["Clean final vector character, using what you learned about shape language","Pick its palette with 60-30-10, then draw 3 facial expressions"]},
-  {a:["ML Course 2, Week 4: decision trees and XGBoost","Finish Course 2 and earn its certificate"],c:["Turnaround: front, 3/4 and side views","2 action poses"]},
+  {a:["Karpathy #3: code along and push it","ML Course 2, Week 1: neural networks and TensorFlow basics"],c:["Choose your character concept","20 silhouette thumbnails, solid black only|If a silhouette reads clearly as a black shape, the design works. Circle your top 3."]},
+  {a:["ML Course 2, Week 2: training neural nets, activation functions, multiclass","Karpathy #4 activations and BatchNorm: watch"],c:["Turn your top 3 silhouettes into rough vector versions in Illustrator, then pick one"]},
+  {a:["ML Course 2, Week 3: bias and variance, evaluation, ML development process|This week matters most for your Kaggle project.","Karpathy #4: code along"],c:["Clean final vector character, using what you learned about shape language","Pick its palette with 60-30-10, then draw 3 facial expressions"]},
+  {a:["ML Course 2, Week 4: decision trees and XGBoost|You'll use these directly in Week 3.","Finish Course 2 and earn its certificate"],c:["Turnaround: front, 3/4 and side views","2 action poses"]},
   {a:["Karpathy #7 'Let's build GPT': first half, coded along"],c:["Prepare for animation: split limbs onto their own layers, add round overlapping joints, name every layer","Import into After Effects and test that the parts rotate cleanly"]},
   {a:["Finish the GPT video","Train your tiny GPT on a text you choose|Song lyrics you wrote, proverbs, a book in the public domain..."],c:["Draw a simple background in the same style, with 3 depth layers (far, middle, near)"]},
-  {rest:1,a:["Weekly review","Write a 1-page project spec: problem, data, model, how you'll measure success|See the project ideas below."],c:["Storyboard your 10–15 s loop in 6 thumbnail frames|Keep it tiny: one action that loops, like a wave, a jump or a coffee sip."]}
+  {rest:1,a:["Weekly review","Join Kaggle Playground S6E12 'Predicting Employee Attrition'|Read the Overview and Data tabs: note the evaluation metric and the deadline (Dec 31). Write a 1-page plan in day-14-attrition."],c:["Storyboard your 10–15 s loop in 6 thumbnail frames|Keep it tiny: one action that loops, like a wave, a jump or a coffee sip."]}
  ]},
- {t:"Week 3: Ship it",p:"One AI project online, one animation published. Finished beats perfect.",d:[
-  {a:["Project: collect the data and explore it in a notebook"],c:["Rig the character in After Effects: Duik Angela, or parenting plus Puppet pins"]},
-  {a:["Project: build a baseline, the simplest model that works|Logistic regression, a small MLP, or fine-tuning a pretrained model"],c:["Animate the key poses, then fix the easing in the Graph Editor"]},
-  {a:["Project: improve the model, then do error analysis on what it gets wrong"],c:["Secondary motion: overlap, follow-through, background parallax","Make the loop seamless"]},
-  {a:["Project: wrap the model in a Gradio demo"],c:["Polish: add royalty-free sound, color pass","Export at 1080×1080 and 1080×1920"]},
-  {a:["Deploy to Hugging Face Spaces","Write the README: what, why, results, what you'd do next"],c:["Set up the channel: name, profile picture of your character, banner, bio","Prepare 3 posts: the loop, a process breakdown, the studies carousel"]},
-  {a:["Write a short post about what you built, on LinkedIn or a blog, and link the demo"],c:["Publish post #1: the animation loop","Publish the process breakdown"]},
-  {rest:1,a:["Retrospective: write down what you learned","Plan the next 3 months: ML Course 3, Hugging Face LLM course, pick a cloud certification and set a date"],c:["Plan your channel rhythm: 1 post a week","Decide your next course: Illustration for Motion is the strongest next step"]}
+ {t:"Week 3: Ship it",p:"One Kaggle competition entered and written up, one animation published. Finished beats perfect.",d:[
+  {a:["S6E12: explore the data in a notebook (EDA)|Distributions, missing values, how each feature relates to the target","Make a baseline submission the same day|Simplest model that works: logistic regression. Note your score."],c:["Rig the character in After Effects: Duik Angela, or parenting plus Puppet pins"]},
+  {a:["S6E12: set up cross-validation you trust","Feature engineering: try 3 new features and keep the ones that improve CV"],c:["Animate the key poses, then fix the easing in the Graph Editor"]},
+  {a:["S6E12: try gradient boosting (XGBoost or LightGBM)","Compare your CV score with the public leaderboard score|If they disagree a lot, trust your CV."],c:["Secondary motion: overlap, follow-through, background parallax","Make the loop seamless"]},
+  {a:["S6E12: tune the best model, then do error analysis on what it gets wrong","Read 2 top public notebooks and note one idea to try"],c:["Polish: add royalty-free sound, color pass","Export at 1080×1080 and 1080×1920"]},
+  {a:["S6E12: pick your final submissions","Write the README: what you tried, what worked, your score, what you'd do next"],c:["Set up the channel: name, profile picture of your character, banner, bio","Prepare 3 posts: the loop, a process breakdown, the studies carousel"]},
+  {a:["Publish your notebook on Kaggle","Write a short post about the competition on LinkedIn or a blog"],c:["Publish post #1: the animation loop","Publish the process breakdown"]},
+  {rest:1,a:["Retrospective: write down what you learned","Plan the next 3 months: ML Course 3, next competition, CodinGame bot, pick a cloud certification and set a date"],c:["Plan your channel rhythm: 1 post a week","Decide your next course: Illustration for Motion is the strongest next step"]}
  ]}
 ];
 const ideas=[
- ["Art style classifier","Fine-tune a small image model to tell apart illustration styles (flat, line art, 3D, pixel). Links both of your worlds."],
- ["Text to palette","Describe a mood and get a 5-color palette. Use an LLM API or train a small model on palette datasets. You'd use this tool yourself."],
- ["Doodle recognizer","Train a CNN on Google's Quick, Draw! dataset and make a canvas demo where people draw and the model guesses."]
+ ["Kaggle Titanic","Day 6. Small table, always open, thousands of public notebooks. Your first full loop: data, model, submission.","https://www.kaggle.com/competitions/titanic"],
+ ["Kaggle Playground S6E12","Week 3 project. Predicting employee attrition, tabular data, closes December 31. A live leaderboard shows you improving.","https://www.kaggle.com/competitions/playground-series-s6e12"],
+ ["After the vacation","Zindi Green Rising Methane challenge (time series, closes Feb 14). In January: train a small net to imitate your own CodinGame Mad Pod Racing bot.","https://aicontest.info/contest/green-rising-methane-innovation-challenge/"]
 ];
 const K="tw-plan-v1";
-let st={start:"2026-12-07",done:{}};
-try{const s=JSON.parse(localStorage.getItem(K)||"null");if(s&&s.done)st=s}catch(e){}
+let st={start:"2026-12-08",done:{}};
+try{const s=JSON.parse(localStorage.getItem(K)||"null");if(s&&s.done){st=s;if(st.start=="2026-12-07")st.start="2026-12-08"}}catch(e){}
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}};
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
 const parse=s=>{const[y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
@@ -215,25 +217,31 @@ const same=(a,b)=>a.getFullYear()==b.getFullYear()&&a.getMonth()==b.getMonth()&&
 const fmtW=d=>d.toLocaleDateString("en-GB",{weekday:"short"});
 const fmtD=d=>d.toLocaleDateString("en-GB",{day:"numeric",month:"short"});
 const task=(id,txt)=>{const[a,b]=txt.split("|");return `<label class="task"><input type="checkbox" id="${id}" ${st.done[id]?"checked":""}><span>${esc(a)}${b?`<small>${esc(b)}</small>`:""}</span></label>`};
-const days=[];W.forEach((w,wi)=>w.d.forEach((d,di)=>days.push({...d,n:wi*7+di,w:wi})));
+const OFF=4; // creation track started on Day 5 (Dec 12), so it runs 4 days behind the AI track
+const ai=[];W.forEach(w=>w.d.forEach(d=>ai.push(d)));
+const SEC=W.map(w=>({t:w.t,p:w.p})).concat([{t:"Days 22–25: Creation finish",p:"The AI track is done. The creation track started 4 days later, so it finishes here: polish, export, set up the channel and publish."}]);
+const days=[];for(let n=0;n<ai.length+OFF;n++){const A=ai[n],C=ai[n-OFF];days.push({n,w:Math.floor(n/7),a:A?A.a:[],c:C?C.c:[],ci:n-OFF,ar:A&&A.rest,cr:C&&C.rest})}
+const aid=(d,i)=>`d${d.n+1}-a${i}`,cid=(d,i)=>`c${d.ci+1}-${i}`;
+const empty=t=>`<p class="note">${t}</p>`;
 function render(){
  const now=new Date();
- document.getElementById("weeks").innerHTML=W.map((w,wi)=>`<section class="band week" id="week-${wi+1}"><div class="wrap"><h2>${esc(w.t)}</h2><p>${esc(w.p)}</p>${
-  days.filter(d=>d.w==wi).map(d=>{const dt=dayDate(d.n),t=same(dt,now);return `<article class="day${t?" today":""}" id="day-${d.n+1}">
-   <div class="when"><b>Day ${d.n+1}</b><span>${fmtW(dt)} ${fmtD(dt)}</span>${t?"<em>Today</em>":d.rest?"<em style='background:var(--panel);color:var(--ink)'>Lighter day</em>":""}</div>
-   <div class="trk a"><h3>Morning: AI</h3>${d.a.map((x,i)=>task(`d${d.n+1}-a${i}`,x)).join("")}</div>
-   <div class="trk c"><h3>Afternoon: Creation</h3>${d.c.map((x,i)=>task(`d${d.n+1}-c${i}`,x)).join("")}</div></article>`}).join("")
- }${wi==1?`<h3 style="margin-top:28px">Project ideas for week 3</h3><div class="ideas">${ideas.map(i=>`<div class="idea"><b>${esc(i[0])}</b><p>${esc(i[1])}</p></div>`).join("")}</div>`:""}</div></section>`).join("");
+ document.getElementById("weeks").innerHTML=SEC.map((w,wi)=>`<section class="band week" id="week-${wi+1}"><div class="wrap"><h2>${esc(w.t)}</h2><p>${esc(w.p)}</p>${
+  days.filter(d=>d.w==wi).map(d=>{const dt=dayDate(d.n),t=same(dt,now),lab=d.ar&&d.cr?"Lighter day":d.ar?"Lighter morning":d.cr?"Lighter afternoon":"";return `<article class="day${t?" today":""}" id="day-${d.n+1}">
+   <div class="when"><b>Day ${d.n+1}</b><span>${fmtW(dt)} ${fmtD(dt)}</span>${t?"<em>Today</em>":lab?`<em style='background:var(--panel);color:var(--ink)'>${lab}</em>`:""}</div>
+   <div class="trk a"><h3>Morning: AI</h3>${d.a.length?d.a.map((x,i)=>task(aid(d,i),x)).join(""):empty("AI track finished. Keep going on Kaggle, or rest.")}</div>
+   <div class="trk c"><h3>Afternoon: Creation${d.ci>=0?` <small style="font-weight:500;color:var(--mute)">step ${d.ci+1} of 21</small>`:""}</h3>${d.c.length?d.c.map((x,i)=>task(cid(d,i),x)).join(""):empty("The creation track starts on Day 5.")}</div></article>`}).join("")
+ }${wi==1?`<h3 style="margin-top:28px">Practice track: where your skills get tested</h3><div class="ideas">${ideas.map(i=>`<div class="idea"><b><a href="${esc(i[2])}">${esc(i[0])}</a></b><p>${esc(i[1])}</p></div>`).join("")}</div>`:""}</div></section>`).join("");
  board();
 }
 function board(){
  const now=new Date();let ta=0,da=0,tc=0,dc=0,h="";
+ const bar=(k,done,tot)=>`<div class="bar ${k}${tot?"":" off"}"><i style="height:${tot?done/tot*100:0}%"></i></div>`;
  days.forEach(d=>{
-  if(d.n%7==0)h+=`<div class="wk">${esc(W[d.w].t)}</div>`;
-  const a=d.a.filter((_,i)=>st.done[`d${d.n+1}-a${i}`]).length,c=d.c.filter((_,i)=>st.done[`d${d.n+1}-c${i}`]).length;
+  if(d.n%7==0)h+=`<div class="wk">${esc(SEC[d.w].t)}</div>`;
+  const a=d.a.filter((_,i)=>st.done[aid(d,i)]).length,c=d.c.filter((_,i)=>st.done[cid(d,i)]).length;
   ta+=d.a.length;da+=a;tc+=d.c.length;dc+=c;
   const dt=dayDate(d.n);
-  h+=`<button class="tile${same(dt,now)?" today":""}${d.rest?" rest":""}" data-n="${d.n+1}" aria-label="Day ${d.n+1}: ${a} of ${d.a.length} AI, ${c} of ${d.c.length} creation tasks done"><small><b>${d.n+1}</b><span>${fmtW(dt)}</span></small><div class="bars"><div class="bar a"><i style="height:${a/d.a.length*100}%"></i></div><div class="bar c"><i style="height:${c/d.c.length*100}%"></i></div></div></button>`;
+  h+=`<button class="tile${same(dt,now)?" today":""}${d.ar||d.cr?" rest":""}" data-n="${d.n+1}" aria-label="Day ${d.n+1}: ${a} of ${d.a.length} AI, ${c} of ${d.c.length} creation tasks done"><small><b>${d.n+1}</b><span>${fmtW(dt)}</span></small><div class="bars">${bar("a",a,d.a.length)}${bar("c",c,d.c.length)}</div></button>`;
  });
  document.getElementById("board").innerHTML=h;
  document.getElementById("sAll").textContent=Math.round((da+dc)/(ta+tc)*100)+"%";
