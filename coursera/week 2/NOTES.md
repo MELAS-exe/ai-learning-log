@@ -148,3 +148,5 @@ To use them in a regression, we encode them as **dummy variables** that take the
 A third dummy, IsSedan, would be redundant because $IsSedan = 1 - IsSportsCar - IsFamilyVan$. Including all three along with an intercept causes perfect multicollinearity (the **dummy variable trap**).
 
 Each dummy coefficient is the expected difference in $y$ compared with the **reference category**, other predictors being equal.
+
+# Polynomial regression
