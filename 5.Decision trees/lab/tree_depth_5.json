@@ -1,0 +1,280 @@
+{
+    "type": "root",
+    "feature": 1,
+    "threshold": 0.5,
+    "gini": 0.3219127292399455,
+    "true": {
+        "type": "node",
+        "feature": 0,
+        "threshold": 1.5,
+        "gini": 0.26715122592881513,
+        "true": {
+            "type": "node",
+            "feature": 2,
+            "threshold": 45.5,
+            "gini": 0.4301169590643275,
+            "true": {
+                "type": "node",
+                "feature": 3,
+                "threshold": 26.14375,
+                "gini": 0.45977011494252884,
+                "true": {
+                    "type": "leaf",
+                    "value": 0,
+                    "sample_n": 5
+                },
+                "false": {
+                    "type": "node",
+                    "feature": 3,
+                    "threshold": 27.1354,
+                    "gini": 0.46743295019157094,
+                    "true": {
+                        "type": "leaf",
+                        "value": 1,
+                        "sample_n": 9
+                    },
+                    "false": {
+                        "type": "leaf",
+                        "value": 0,
+                        "sample_n": 49
+                    }
+                }
+            },
+            "false": {
+                "type": "node",
+                "feature": 2,
+                "threshold": 75.5,
+                "gini": 0.26209677419354827,
+                "true": {
+                    "type": "node",
+                    "feature": 2,
+                    "threshold": 60.5,
+                    "gini": 0.2524544179523141,
+                    "true": {
+                        "type": "leaf",
+                        "value": 0,
+                        "sample_n": 23
+                    },
+                    "false": {
+                        "type": "leaf",
+                        "value": 0,
+                        "sample_n": 8
+                    }
+                },
+                "false": {
+                    "type": "leaf",
+                    "value": 1,
+                    "sample_n": 1
+                }
+            }
+        },
+        "false": {
+            "type": "node",
+            "feature": 2,
+            "threshold": 9.5,
+            "gini": 0.19815653804093106,
+            "true": {
+                "type": "node",
+                "feature": 3,
+                "threshold": 20.825,
+                "gini": 0.25,
+                "true": {
+                    "type": "leaf",
+                    "value": 1,
+                    "sample_n": 8
+                },
+                "false": {
+                    "type": "node",
+                    "feature": 0,
+                    "threshold": 2.5,
+                    "gini": 0.0,
+                    "true": {
+                        "type": "leaf",
+                        "value": 1,
+                        "sample_n": 4
+                    },
+                    "false": {
+                        "type": "leaf",
+                        "value": 0,
+                        "sample_n": 12
+                    }
+                }
+            },
+            "false": {
+                "type": "node",
+                "feature": 3,
+                "threshold": 7.7625,
+                "gini": 0.1744862833162613,
+                "true": {
+                    "type": "node",
+                    "feature": 2,
+                    "threshold": 22.75,
+                    "gini": 0.06378776555994432,
+                    "true": {
+                        "type": "leaf",
+                        "value": 0,
+                        "sample_n": 19
+                    },
+                    "false": {
+                        "type": "leaf",
+                        "value": 0,
+                        "sample_n": 68
+                    }
+                },
+                "false": {
+                    "type": "node",
+                    "feature": 3,
+                    "threshold": 7.7979,
+                    "gini": 0.20699471918984108,
+                    "true": {
+                        "type": "leaf",
+                        "value": 0,
+                        "sample_n": 13
+                    },
+                    "false": {
+                        "type": "leaf",
+                        "value": 0,
+                        "sample_n": 246
+                    }
+                }
+            }
+        }
+    },
+    "false": {
+        "type": "node",
+        "feature": 0,
+        "threshold": 2.5,
+        "gini": 0.28418211520704606,
+        "true": {
+            "type": "node",
+            "feature": 2,
+            "threshold": 2.5,
+            "gini": 0.0936118923262354,
+            "true": {
+                "type": "node",
+                "feature": 0,
+                "threshold": 1.5,
+                "gini": 0.0,
+                "true": {
+                    "type": "leaf",
+                    "value": 0,
+                    "sample_n": 1
+                },
+                "false": {
+                    "type": "leaf",
+                    "value": 1,
+                    "sample_n": 1
+                }
+            },
+            "false": {
+                "type": "node",
+                "feature": 3,
+                "threshold": 28.85625,
+                "gini": 0.08378098199981153,
+                "true": {
+                    "type": "node",
+                    "feature": 3,
+                    "threshold": 28.23125,
+                    "gini": 0.14693877551020404,
+                    "true": {
+                        "type": "leaf",
+                        "value": 1,
+                        "sample_n": 49
+                    },
+                    "false": {
+                        "type": "leaf",
+                        "value": 0,
+                        "sample_n": 1
+                    }
+                },
+                "false": {
+                    "type": "node",
+                    "feature": 3,
+                    "threshold": 149.0354,
+                    "gini": 0.022792022792022772,
+                    "true": {
+                        "type": "leaf",
+                        "value": 1,
+                        "sample_n": 68
+                    },
+                    "false": {
+                        "type": "leaf",
+                        "value": 1,
+                        "sample_n": 13
+                    }
+                }
+            }
+        },
+        "false": {
+            "type": "node",
+            "feature": 3,
+            "threshold": 24.808349999999997,
+            "gini": 0.4254847645429363,
+            "true": {
+                "type": "node",
+                "feature": 2,
+                "threshold": 6.5,
+                "gini": 0.46024151287309184,
+                "true": {
+                    "type": "node",
+                    "feature": 3,
+                    "threshold": 10.7979,
+                    "gini": 0.0,
+                    "true": {
+                        "type": "leaf",
+                        "value": 0,
+                        "sample_n": 1
+                    },
+                    "false": {
+                        "type": "leaf",
+                        "value": 1,
+                        "sample_n": 10
+                    }
+                },
+                "false": {
+                    "type": "node",
+                    "feature": 3,
+                    "threshold": 8.0396,
+                    "gini": 0.46349206349206346,
+                    "true": {
+                        "type": "leaf",
+                        "value": 1,
+                        "sample_n": 39
+                    },
+                    "false": {
+                        "type": "leaf",
+                        "value": 0,
+                        "sample_n": 45
+                    }
+                }
+            },
+            "false": {
+                "type": "node",
+                "feature": 2,
+                "threshold": 33.0,
+                "gini": 0.08421052631578943,
+                "true": {
+                    "type": "leaf",
+                    "value": 0,
+                    "sample_n": 14
+                },
+                "false": {
+                    "type": "node",
+                    "feature": 2,
+                    "threshold": 38.5,
+                    "gini": 0.0,
+                    "true": {
+                        "type": "leaf",
+                        "value": 1,
+                        "sample_n": 1
+                    },
+                    "false": {
+                        "type": "leaf",
+                        "value": 0,
+                        "sample_n": 4
+                    }
+                }
+            }
+        }
+    }
+}
